@@ -1,0 +1,6 @@
+uid=ivanov_mm,ou=People,dc=company,dc=internal
+objectClass: inetOrgPerson
+uid: ivanov_mm
+sn: Ivanov
+cn: Ivanov M.M.
+userPassword: SuperSecretPassword123

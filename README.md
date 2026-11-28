@@ -23,3 +23,12 @@ Organization name -> Company Inc (Название компании)
 Do you want the database to be removed when slapd is purged? -> No (При использовании команды apt purge slapd удалять базу ?)
 Move old database? -> Yes (Переместить старую базу данных в архив?)
 ```
+
+sudo slapcat
+
+sudo vim /etc/ldap/ldap.conf
+```
+BASE    dc=company,dc=internal
+URI     ldap://openldap01.company.internal
+```
+

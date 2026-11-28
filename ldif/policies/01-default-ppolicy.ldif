@@ -1,0 +1,10 @@
+dn: cn=default,ou=Policies,dc=company,dc=internal
+objectClass: device
+objectClass: pwdPolicy
+cn: default
+pwdAttribute: userPassword
+pwdMinLength: 8
+pwdInHistory: 3
+pwdLockout: TRUE
+pwdMaxFailure: 5
+pwdLockoutDuration: 600

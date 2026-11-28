@@ -32,3 +32,5 @@ BASE    dc=company,dc=internal
 URI     ldap://openldap01.company.internal
 ```
 
+sudo ldapsearch -x
+

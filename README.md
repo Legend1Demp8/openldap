@@ -66,22 +66,29 @@ sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config "(olcSuffix=*)" dn olcSuff
 ```
 ### Настройка парольной политики
 #### Подготовка найти модули
-sudo find /usr/lib* -name "pw-sha2*" -o -name "ppolicy*" \ 
-sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(olcSuffix=dc=company,dc=internal)" dn \
+```
+sudo find /usr/lib* -name "pw-sha2*" -o -name "ppolicy*"
+sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(olcSuffix=dc=company,dc=internal)" dn
 sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(objectClass=olcModuleList)" dn olcModuleLoad 
-
+```
 #### Создать OU для Политик
+```
 sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/ou/policies.ldif \
-
+```
 #### Подключить модули pw-sha2 и ppolicy
+```
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldif/modules/01-load-pw-sha2.ldif
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldif/modules/02-load-ppolicy.ldif
-
+```
 #### Ставим {SSHA512} схемой по умолчанию
+```
 sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldif/configs/01-default-hash.ldif
-
+```
 #### Создаем политику паролей в базе
+```
 sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/policies/01-default-ppolicy.ldif
-
+```
 #### Включаем оверлей ppolicy
+```
 sudo ldapadd -Y EXTERNAL -H ldapi:/// -f ldif/configs/02-ppolicy-overlay.ldif
+```

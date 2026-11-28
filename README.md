@@ -23,7 +23,7 @@ dc=company,dc=internal
 │   ├── cn=hr-sync            # objectClass: organizationalRole + simpleSecurityObject
 │   └── cn=replicator         # (отдельные имена, НЕ дубликаты!)
 │
-├── ou=Administrators         # Администраторы LDAP (люди с полными правами)
+├── ou=Administrators         # Администраторы LDAP (люди и сервисы с полными правами)
 │   ├── cn=ldap-manager       # objectClass: person (или organizationalRole для сервисов)
 │   └── cn=backup-agent
 │

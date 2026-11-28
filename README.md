@@ -5,8 +5,11 @@
 dc=company,dc=internal
 │
 ├── ou=People                 # Физические лица
-│   └── uid=ivanov            # objectClass: inetOrgPerson (+ posixAccount при необходимости)
+│   └── uid=ivanov_mm         # objectClass: inetOrgPerson (+ posixAccount при необходимости)
 │                             # Атрибуты: mail, mailAlias (для личных алиасов)
+│ 
+├── ou=Fired                  # Уволенные физические лица
+│   └── uid=ivanov_tt         # objectClass: inetOrgPerson (+ posixAccount при необходимости)
 │
 ├── ou=Groups                 # Группы доступа и рассылки
 │   └── cn=dev                # objectClass: groupOfNames

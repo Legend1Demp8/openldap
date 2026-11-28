@@ -3,13 +3,34 @@
 ## Структура каталогов
 ```
 dc=company,dc=internal
-├── ou=People          # Люди (uid=ivanov) + их основной email (атрибут mail) и личные алиасы (mailAlias)
-├── ou=Groups          # Группы доступа и рассылки (cn=dev, cn=hr)
-├── ou=Services        # Сервисные аккаунты для биндинга (uid=gitlab-sync, uid=postfix-lookup)
-├── ou=Admins          # Администраторы самого каталога (отделены от обычных пользователей для безопасности)
-└── ou=Mail            # Сущности почты, не привязанные к конкретному сотруднику
-    ├── ou=Shared      # Общие ящики (info@, support@, sales@)
-    └── ou=Aliases     # Внешние переадресации и системные алиасы (postmaster@, abuse@)
+│
+├── ou=People                 # Физические лица
+│   └── uid=ivanov            # objectClass: inetOrgPerson (+ posixAccount при необходимости)
+│                             # Атрибуты: mail, mailAlias (для личных алиасов)
+│
+├── ou=Groups                 # Группы доступа и рассылки
+│   └── cn=dev                # objectClass: groupOfNames
+│                             # + posixGroup (AUXILIARY, если используется RFC2307bis)
+│
+├── ou=Services               # СЕРВИСНЫЕ АККАУНТЫ (ТОЛЬКО ЧТЕНИЕ)
+│   ├── cn=gitlab-lookup      # objectClass: organizationalRole + simpleSecurityObject
+│   └── cn=postfix-lookup     # (требуется только cn + userPassword)
+│
+├── ou=PrivilegedServices     # СЕРВИСНЫЕ АККАУНТЫ (ЧТЕНИЕ + ЗАПИСЬ)
+│   ├── cn=hr-sync            # objectClass: organizationalRole + simpleSecurityObject
+│   └── cn=replicator         # (отдельные имена, НЕ дубликаты!)
+│
+├── ou=Administrators         # Администраторы LDAP (люди или сервисы с полными правами)
+│   ├── cn=ldap-manager       # objectClass: person (или organizationalRole для сервисов)
+│   └── cn=backup-agent
+│
+└── ou=Mail                   # Почтовые сущности, не привязанные к людям
+    ├── ou=Shared             # Общие ящики (с паролем для доступа)
+    │   └── cn=info           # objectClass: organizationalRole + simpleSecurityObject
+    │
+    └── ou=Aliases            # Системные и внешние алиасы (без пароля)
+        └── cn=postmaster     # objectClass: nisMailAlias
+                                # rfc822MailMember: admin@company.internal
 ```
 
 sudo hostnamectl set-hostname openldap01.company.internal

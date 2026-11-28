@@ -60,9 +60,13 @@ URI     ldap://openldap01.company.internal
 sudo ldapsearch -x
 
 ## Базовая настройка
+Проверь индекс основного каталога - должен быть 1
+```
+ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config "(olcSuffix=*)" dn olcSuffix
+```
 ### Подключаем модули pw-sha2 и ppolicy
-sudo find /usr/lib* -name "pw-sha2*" -o -name "ppolicy*"
-sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(olcSuffix=dc=company,dc=internal)" dn
-sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(objectClass=olcModuleList)" dn olcModuleLoad
+sudo find /usr/lib* -name "pw-sha2*" -o -name "ppolicy*" \ 
+sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(olcSuffix=dc=company,dc=internal)" dn \
+sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(objectClass=olcModuleList)" dn olcModuleLoad \
 
 

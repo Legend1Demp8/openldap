@@ -36,6 +36,7 @@ dc=company,dc=internal
                                 # rfc822MailMember: admin@company.internal
 ```
 
+## Установка openldap
 sudo hostnamectl set-hostname openldap01.company.internal
 sudo apt install -y slapd ldap-utils
 
@@ -57,4 +58,11 @@ URI     ldap://openldap01.company.internal
 ```
 
 sudo ldapsearch -x
+
+## Базовая настройка
+### Подключаем модули pw-sha2 и ppolicy
+sudo find /usr/lib* -name "pw-sha2*" -o -name "ppolicy*"
+sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(olcSuffix=dc=company,dc=internal)" dn
+sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(objectClass=olcModuleList)" dn olcModuleLoad
+
 

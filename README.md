@@ -92,3 +92,7 @@ sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/policies/01-defaul
 ```
 sudo ldapadd -Y EXTERNAL -H ldapi:/// -f ldif/configs/02-ppolicy-overlay.ldif
 ```
+#### Добавляем тестового пользователя
+```
+
+```

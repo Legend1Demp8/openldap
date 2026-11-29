@@ -1,4 +1,5 @@
 dn: cn=default,ou=Policies,dc=company,dc=internal
+objectClass: top
 objectClass: device
 objectClass: pwdPolicy
 cn: default

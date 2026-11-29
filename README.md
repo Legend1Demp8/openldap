@@ -97,9 +97,55 @@ sudo ldapadd -Y EXTERNAL -H ldapi:/// -f ldif/configs/02-ppolicy-overlay.ldif
 
 ```
 
+
+## Запретить анонимное чтение
+
+## Запретить чтение паролей
+
+
+
+
 ## Настройка групп
 
+Нужно чтобы добавляя в группу появлялся атрибут в карточке пользователя
 
+
+1. Подключение модулей
+
+Создайте файл load_modules.ldif и примените его через ldapadd -Y EXTERNAL -H ldapi:/// -f load_modules.ldif:
+ldif
+dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: memberof.la
+olcModuleLoad: refint.la
+Use code with caution.
+(Если cn=module{0},cn=config еще не существует, используйте changetype: add с objectClass: olcModuleList и olcModulePath: /usr/lib/ldap или /usr/lib64/openldap в зависимости от ОС).
+
+2. Включение оверлея memberof
+
+Посмотрите индекс вашей основной базы данных (обычно olcDatabase={1}mdb,cn=config или {2}mdb). Создайте memberof.ldif и выполните ldapadd -Y EXTERNAL -H ldapi:/// -f memberof.ldif:
+ldif
+dn: olcOverlay=memberof,olcDatabase={1}mdb,cn=config
+objectClass: olcOverlayConfig
+objectClass: olcMemberOf
+olcOverlay: memberof
+olcMemberOfDangling: ignore
+olcMemberOfRefInt: TRUE
+olcMemberOfGroupOC: groupOfNames
+olcMemberOfMemberAD: member
+olcMemberOfMemberOfAD: memberOf
+Use code with caution.
+
+3. Включение оверлея refint (чтобы не оставались «битые» ссылки)
+
+Создайте refint.ldif и добавьте его аналогично:
+ldif
+dn: olcOverlay=refint,olcDatabase={1}mdb,cn=config
+objectClass: olcOverlayConfig
+objectClass: olcRefintConfig
+olcOverlay: refint
+olcRefintAttribute: memberof member manager owner
 
 
 

@@ -98,7 +98,7 @@ sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/people/ivanov_mm.l
 sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/people/petrov_vv.ldif
 ```
 
-## Запретить анонимное чтение
+## Запретить анонимный доступ, разрешить анонимам только аутентификацию
 #### Проверка что анонимный доступ есть
 ```
 sudo ldapsearch -x
@@ -111,10 +111,6 @@ sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldif/acl/01-change-default-acl.ldif
 ```
 sudo ldapsearch -x
 ```
-
-## Запретить чтение паролей
-
-
 
 
 ## Настройка групп

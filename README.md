@@ -94,12 +94,23 @@ sudo ldapadd -Y EXTERNAL -H ldapi:/// -f ldif/configs/02-ppolicy-overlay.ldif
 ```
 #### Добавляем тестового пользователя
 ```
-ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/people/ivanov_mm.ldif
-ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/people/petrov_vv.ldif
+sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/people/ivanov_mm.ldif
+sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/people/petrov_vv.ldif
 ```
 
-
 ## Запретить анонимное чтение
+#### Проверка что анонимный доступ есть
+```
+sudo ldapsearch -x
+```
+#### Применяем новую политику ACL
+```
+sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldif/acl/01-change-default-acl.ldif
+```
+#### Проверка что анонимного доступа нет
+```
+sudo ldapsearch -x
+```
 
 ## Запретить чтение паролей
 

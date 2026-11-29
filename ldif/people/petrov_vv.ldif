@@ -1,0 +1,7 @@
+dn: uid=petrov_vv,ou=People,dc=company,dc=internal
+objectClass: top
+objectClass: inetOrgPerson
+uid: petrov_vv
+sn: Petrov
+cn: Petrov V.V.
+userPassword: SuperSecretPassword321

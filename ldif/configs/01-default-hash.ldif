@@ -1,4 +1,4 @@
 dn: olcDatabase={-1}frontend,cn=config
 changetype: modify
-add: olcPasswordHash
+replace: olcPasswordHash
 olcPasswordHash: {SSHA512}

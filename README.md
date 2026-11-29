@@ -64,8 +64,14 @@ sudo ldapsearch -x
 ```
 sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config "(olcSuffix=*)" dn olcSuffix
 ```
-### Настройка парольной политики
-#### Подготовка найти модули
+## Настройка схем
+### Добавить схему для хранения sshPublicKey
+```
+sudo ldapadd -Y EXTERNAL -H ldapi:/// -f ldif/schema/openssh-lpk.ldif
+```
+
+## Настройка парольной политики
+#### Подготовка (Найти модули)
 ```
 sudo find /usr/lib* -name "pw-sha2*" -o -name "ppolicy*"
 sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=config" "(olcSuffix=dc=company,dc=internal)" dn
@@ -111,7 +117,6 @@ sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f ldif/acl/01-change-default-acl.ldif
 ```
 sudo ldapsearch -x
 ```
-
 
 ## Настройка групп
 

@@ -98,7 +98,7 @@ sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/people/ivanov_mm.l
 sudo ldapadd -x -D cn=admin,dc=company,dc=internal -W -f ldif/people/petrov_vv.ldif
 ```
 
-## Запретить анонимный доступ, разрешить анонимам только аутентификацию
+## Запретить анонимный доступ к LDAP (Доступ только через аутентификацию)
 #### Проверка что анонимный доступ есть
 ```
 sudo ldapsearch -x

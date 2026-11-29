@@ -5,3 +5,4 @@ olcOverlay: ppolicy
 olcPPolicyDefault: cn=default,ou=Policies,dc=company,dc=internal
 olcPPolicyHashCleartext: TRUE
 olcPPolicyUseLockout: TRUE
+olcPPolicyPasswordHash: {SSHA512}

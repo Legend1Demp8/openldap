@@ -1,3 +1,4 @@
 dn: ou=Policies,dc=company,dc=internal
+objectClass: top
 objectClass: organizationalUnit
 ou: Policies
